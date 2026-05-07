@@ -1,0 +1,47 @@
+.header {
+  display: flex;
+  gap: 8px;
+  padding: 8px 12px;
+}
+
+.stat-box {
+  flex: 1;
+  background: #24243e;
+  border-radius: 12px;
+  padding: 7px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  border: 1px solid transparent;
+}
+
+.stat-clickable {
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+.stat-clickable:hover {
+  border-color: #5555cc;
+  background: #2e2e55;
+}
+
+.stat-label {
+  font-size: 9px;
+  color: #888;
+  text-align: center;
+}
+
+.stat-val {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #f5c542;
+}
+
+.coin-icon {
+  width: 14px;
+  height: 14px;
+  object-fit: contain;
+}

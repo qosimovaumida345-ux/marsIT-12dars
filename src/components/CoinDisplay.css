@@ -1,0 +1,20 @@
+.coin-display {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 0 8px;
+}
+
+.coin-big {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+}
+
+.coin-number {
+  font-size: 44px;
+  font-weight: 800;
+  color: white;
+  letter-spacing: -1px;
+}

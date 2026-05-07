@@ -1,0 +1,26 @@
+.hamster-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex: 1;          /* qolgan bo'sh joyni to'ldiradi */
+  padding: 20px 0;
+}
+
+.hamster-circle {
+  width: min(55vw, 300px);   /* ekran kengligiga qarab o'lchami */
+  height: min(55vw, 300px);
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #4a3fbf, #15104a);
+  border: 3px solid #3a35a0;
+  box-shadow: 0 0 60px rgba(80, 60, 200, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.hamster-img {
+  width: 88%;
+  height: 88%;
+  object-fit: contain;
+}
