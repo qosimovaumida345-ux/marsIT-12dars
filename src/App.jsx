@@ -35,4 +35,4 @@ export default function App() {
       {showEarnTap && <EarnPerTapModal onClose={() => setShowEarnTap(false)} />}
     </div>
   )
-}
+} 
