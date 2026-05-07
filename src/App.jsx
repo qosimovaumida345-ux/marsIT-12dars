@@ -10,29 +10,36 @@ import { gameData } from './data/gameData'
 import './App.css'
 
 export default function App() {
-  const [showProfit, setShowProfit]   = useState(false)
-  const [showEarnTap, setShowEarnTap] = useState(false)
+  const [coins, setCoins]         = useState(gameData.coins)
+  const [showProfit, setShowProfit]     = useState(false)
+  const [showEarnTap, setShowEarnTap]   = useState(false)
+
+  const handleTap = () => {
+    setCoins(prev => prev + gameData.earnPerTap)
+  }
 
   return (
-    <div className="app">
-      <p className="app-title">Hamster Kombat</p>
+    <div className="phone-wrap">
+      <div className="app">
+        <p className="app-title">Hamster Kombat</p>
 
-      <Header
-        onEarnClick={()   => setShowEarnTap(true)}
-        onProfitClick={()  => setShowProfit(true)}
-      />
+        {/* Profit per hour bosilmaydi, faqat Earn per tap ishlaydi */}
+        <Header
+          onEarnClick={() => setShowEarnTap(true)}
+          onProfitClick={null}
+        />
 
-      <CoinDisplay coins={gameData.coins} />
+        <CoinDisplay coins={coins} />
 
-      {/* Exchange bosilganda showProfit ochiladi */}
-      <HamsterButton />
+        {/* Tap qilsa coin qo'shiladi */}
+        <HamsterButton onTap={handleTap} />
 
-      <BottomBar />
+        <BottomBar />
+        <NavBar onExchangeClick={() => setShowProfit(true)} />
 
-      <NavBar onExchangeClick={() => setShowProfit(true)} />
-
-      {showProfit  && <ProfitModal    onClose={() => setShowProfit(false)}  />}
-      {showEarnTap && <EarnPerTapModal onClose={() => setShowEarnTap(false)} />}
+        {showProfit  && <ProfitModal    onClose={() => setShowProfit(false)}  />}
+        {showEarnTap && <EarnPerTapModal onClose={() => setShowEarnTap(false)} />}
+      </div>
     </div>
   )
-} 
+}

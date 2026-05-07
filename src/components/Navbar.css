@@ -1,44 +1,57 @@
-.navbar {
+.header {
   display: flex;
-  background: #12122a;
-  border-top: 1px solid #2a2a45;
-  padding: 10px 0 14px;
-  width: 100%;
+  gap: 8px;
+  padding: 8px 12px;
 }
 
-.nav-btn {
+.stat-box {
   flex: 1;
-  background: none;
-  border: none;
+  background: #24243e;
+  border-radius: 12px;
+  padding: 7px 8px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 5px;
+  gap: 3px;
+  border: 1px solid transparent;
+}
+
+.stat-clickable {
   cursor: pointer;
-  padding: 6px 0;
-  border-radius: 10px;
-  transition: background 0.15s;
+  transition: border-color 0.2s, background 0.2s;
 }
-.nav-btn:hover { background: #1e1e3a; }
-
-.nav-img {
-  width: 28px;
-  height: 28px;
-  object-fit: contain;
-  filter: grayscale(1) brightness(0.5);
-  transition: filter 0.2s;
+.stat-clickable:hover {
+  border-color: #5555cc;
+  background: #2e2e55;
 }
 
-.nav-label {
-  font-size: 11px;
-  color: #555;
-  transition: color 0.2s;
+/* Profit per hour - bosilmaydi */
+.stat-disabled {
+  opacity: 0.5;
+  cursor: default;
 }
 
-.nav-btn--active .nav-img {
-  filter: grayscale(0) brightness(1.3);
+.stat-label {
+  font-size: 9px;
+  color: #888;
+  text-align: center;
 }
-.nav-btn--active .nav-label {
-  color: #f5c542;
+
+.stat-val {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
   font-weight: 700;
+  color: #f5c542;
+}
+
+.stat-val.white {
+  color: white;
+}
+
+.coin-icon {
+  width: 14px;
+  height: 14px;
+  object-fit: contain;
 }
